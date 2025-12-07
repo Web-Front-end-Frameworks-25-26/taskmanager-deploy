@@ -1,0 +1,40 @@
+<div class="login-container">
+      <h2>{{ isLoginMode ? 'Login' : 'Registreren' }}</h2>
+      
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+      
+      <div *ngIf="successMessage" class="success">
+        {{ successMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()">
+        <input 
+          type="email" 
+          [(ngModel)]="email" 
+          name="email"
+          placeholder="Email"
+          required
+        >
+        
+        <input 
+          type="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Wachtwoord (min. 6 karakters)"
+          required
+        >
+        
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Bezig...' : (isLoginMode ? 'Login' : 'Registreren') }}
+        </button>
+      </form>
+
+      <p>
+        {{ isLoginMode ? 'Nog geen account?' : 'Al een account?' }}
+        <a (click)="toggleMode()">
+          {{ isLoginMode ? 'Registreer hier' : 'Login hier' }}
+        </a>
+      </p>
+    </div>
