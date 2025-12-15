@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -12,7 +12,7 @@ export class SupabaseService {
       environment.supabaseKey
     );
   private currentUserSubject = new BehaviorSubject<User | null>(null);
-  public currentUser$: Observable<User | null> = this.currentUserSubject.asObservable();
+  public currentUser = signal<User | null>(null);
 
   constructor() {
     // Check auth state
@@ -50,7 +50,7 @@ export class SupabaseService {
     if (error) throw error;
   }
 
-  getCurrentUser(): User | null {
+  getCurrentUser() : User | null {
     return this.currentUserSubject.value;
   }
 

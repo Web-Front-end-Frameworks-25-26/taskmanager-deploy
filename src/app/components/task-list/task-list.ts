@@ -44,6 +44,7 @@ export class TaskList implements OnInit {
   async updateTask(task: Omit<Task, 'user_id'>): Promise<void> {
     try {
       const updatedTask: Omit<Task, 'user_id'> = await this.taskService.updateTask(task.id, task);
+      console.log('Updated task:', updatedTask);
       const index = this.tasks.findIndex(t => t.id === updatedTask.id);
       if (index !== -1) {
         this.tasks[index] = updatedTask;
@@ -58,8 +59,7 @@ export class TaskList implements OnInit {
   async deleteTask(id: string): Promise<void> {
     try {
       await this.taskService.deleteTask(id);
-      this.tasks = await this.taskService.getTasks();
-      //this.tasks.filter(task => task.id !== id);
+      this.tasks = this.tasks.filter(task => task.id !== id);
     } catch (error) {
       console.error('Error deleting task:', error);
     }

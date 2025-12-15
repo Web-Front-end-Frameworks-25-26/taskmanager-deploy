@@ -23,7 +23,7 @@ export class Login {
   supabase = inject(SupabaseService);
   router = inject(Router);
 
-  async onSubmit() {
+  async onSubmit():Promise<void> {
     this.loading = true;
     this.errorMessage = '';
     this.successMessage = '';
