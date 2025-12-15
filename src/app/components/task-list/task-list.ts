@@ -2,6 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Task } from '../../models/task.model';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from '../../services/task.service';
+import { SupabaseService } from '../../services/supabase.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-task-list',
@@ -14,6 +16,8 @@ export class TaskList implements OnInit {
   newTaskTitle: string = '';
 
   private taskService = inject(TaskService);
+  private supabaseService = inject(SupabaseService);
+  private router = inject(Router);
 
   async ngOnInit(): Promise<void> {
     try {
@@ -52,8 +56,6 @@ export class TaskList implements OnInit {
     } catch (error) {
       console.error('Error updating task:', error);
     }
-
-
   }
 
   async deleteTask(id: string): Promise<void> {
@@ -69,5 +71,15 @@ export class TaskList implements OnInit {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  async logout() {
+    try {
+      await this.supabaseService.signOut();
+      this.router.navigate(['/login']);
+      // Optionally, navigate to login page or show a message
+    } catch (error) {
+      console.error('Error during logout:', error);
+    }
   }
 }

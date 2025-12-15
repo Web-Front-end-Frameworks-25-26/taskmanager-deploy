@@ -116,6 +116,9 @@ li button:hover {
   background: #d00000;
 }
 
+.logout{
+  text-align: right;
+}
 /* Responsive design */
 @media (max-width: 480px) {
   .task-container {
